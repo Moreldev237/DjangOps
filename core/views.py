@@ -20,6 +20,12 @@ def home(request):
     return render(request, "core/home.html", context)
 
 
+def about(request):
+    """Page à propos"""
+    settings = SiteSettings.objects.first()
+    return render(request, "core/about.html", {"settings": settings})
+
+
 def subscribe_newsletter(request):
     """Inscription à la newsletter"""
 

@@ -36,3 +36,12 @@ class TestimonialTest(TestCase):
 
         self.assertEqual(testimonial.rating, 5)
         self.assertTrue(testimonial.is_active)
+
+
+class CoreViewsTest(TestCase):
+
+    def test_about_view(self):
+        from django.urls import reverse
+        response = self.client.get(reverse('core:about'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "À propos de DjangOps")

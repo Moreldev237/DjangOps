@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- Hero section -->
+<div class="relative bg-primary-blue text-white py-32">
+    <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-5xl font-bold mb-4">Bienvenue sur DjangOps</h1>
+        <p class="text-xl">Formations Python, Django & DevOps pour passer du code à la production sans friction.</p>
+        <a href="{% url 'courses:course_list' %}" class="mt-8 inline-block px-8 py-3 bg-white text-primary-blue font-semibold rounded-lg hover:bg-gray-100">Voir les formations</a>
+    </div>
+</div>
+
+<!-- Other content can be added here -->
+{% endblock %}

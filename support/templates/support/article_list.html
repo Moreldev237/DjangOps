@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Articles d'aide{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-20">
+    <h2 class="text-3xl font-bold text-primary-blue mb-8">Articles de support</h2>
+    <ul class="space-y-4">
+        {% for article in articles %}
+        <li class="bg-white shadow rounded-lg p-4">
+            <a href="{% url 'support:article_detail' article.slug %}" class="font-semibold text-blue-800 hover:underline">{{ article.title }}</a>
+            <p class="text-gray-600 text-sm">{{ article.created_at }}</p>
+        </li>
+        {% empty %}
+        <p class="text-gray-600">Aucun article disponible.</p>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

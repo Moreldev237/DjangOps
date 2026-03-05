@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Accueil utilisateur{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-20 text-center">
+    <h1 class="text-4xl font-bold text-primary-blue mb-4">Bienvenue {{ user.username }}</h1>
+    <p class="text-gray-700">Ceci est votre tableau de bord. Utilisez la navigation pour accéder à vos cours, quiz, et paramètres.</p>
+</div>
+{% endblock %}

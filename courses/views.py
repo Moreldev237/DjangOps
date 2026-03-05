@@ -20,6 +20,13 @@ class CourseDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['modules'] = self.object.modules.all()
+        # check if user is enrolled and compute progress
+        user = self.request.user
+        context['enrolled'] = False
+        context['progress'] = 0
+        if user.is_authenticated:
+            context['enrolled'] = Enrollment.objects.filter(user=user, course=self.object).exists()
+            context['progress'] = self.object.get_progress(user)
         return context
 
 # Inscription à un cours
@@ -27,7 +34,7 @@ class CourseDetailView(DetailView):
 def enroll_course(request, course_id):
     course = get_object_or_404(Course, id=course_id)
     Enrollment.objects.get_or_create(user=request.user, course=course)
-    return redirect('course_detail', slug=course.slug)
+    return redirect('courses:course_detail', slug=course.slug)
 
 # Suivi de progression d'un utilisateur
 @login_required

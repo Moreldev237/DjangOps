@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto py-20">
+    <h2 class="text-3xl font-bold text-primary-blue mb-6 text-center">Nous contacter</h2>
+    <p class="mb-8 text-gray-700">Pour toute question ou assistance, envoyez-nous un message via le formulaire ci-dessous.</p>
+    <form method="post" class="bg-white shadow-md rounded-lg p-8">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="w-full py-2 bg-primary-blue text-white rounded-lg hover:bg-blue-900 transition">Envoyer</button>
+    </form>
+    <div class="mt-8 text-gray-600 text-sm">
+        <p>Email : {{ settings.DEFAULT_FROM_EMAIL }}</p>
+        <p>Téléphone : {{ settings.PHONE_NUMBER }}</p>
+    </div>
+</div>
+{% endblock %}

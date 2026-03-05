@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Nouveau ticket{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-20">
+    <h2 class="text-2xl font-bold text-primary-blue mb-6">Créer un ticket</h2>
+    <form method="post" class="bg-white shadow-md rounded-lg p-8">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="w-full py-2 bg-primary-blue text-white rounded-lg hover:bg-blue-900 transition">Envoyer</button>
+    </form>
+</div>
+{% endblock %}

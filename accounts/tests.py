@@ -18,14 +18,15 @@ class AccountsViewTest(TestCase):
         self.user = User.objects.create_user(username='testuser2', password='password')
 
     def test_login_view(self):
-        response = self.client.post('/accounts/login/', {'username': 'testuser2', 'password': 'password'})
-        self.assertRedirects(response, '/accounts/home/')
+        # URL pattern is mounted under 'comptes/' in project urls
+        response = self.client.post('/comptes/login/', {'username': 'testuser2', 'password': 'password'})
+        self.assertRedirects(response, '/comptes/dashboard/')
 
     def test_register_view(self):
-        response = self.client.post('/accounts/register/', {
+        response = self.client.post('/comptes/register/', {
             'username': 'newuser',
             'email': 'new@example.com',
             'password': 'newpassword'
         })
-        self.assertRedirects(response, '/accounts/home/')
+        self.assertRedirects(response, '/comptes/dashboard/')
         self.assertTrue(User.objects.filter(username='newuser').exists())

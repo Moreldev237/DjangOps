@@ -8,4 +8,6 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('register/', views.register, name='register'),
     path('home/', views.home, name='home'),
+    # alias path used in templates and redirects
+    path('dashboard/', views.home, name='dashboard'),
 ]

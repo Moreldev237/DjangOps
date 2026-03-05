@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Mon progrès{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-20">
+    <h2 class="text-3xl font-bold text-primary-blue mb-8">Progrès des cours</h2>
+    <ul class="space-y-4">
+        {% for enrollment in enrollments %}
+        <li class="bg-white shadow rounded-lg p-4 flex justify-between items-center">
+            <div>
+                <span class="font-semibold text-blue-800">{{ enrollment.course.title }}</span>
+                <p class="text-gray-600 text-sm">{{ enrollment.progress }}% complété</p>
+            </div>
+            <a href="{% url 'courses:course_detail' enrollment.course.slug %}" class="text-primary-blue hover:underline">Voir</a>
+        </li>
+        {% empty %}
+        <p class="text-gray-600">Vous n'êtes inscrit à aucun cours.</p>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

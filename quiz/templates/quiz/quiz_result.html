@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Résultat du Quiz{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-20 text-center">
+    <h2 class="text-3xl font-bold text-primary-blue mb-4">Résultats</h2>
+    <p class="text-xl mb-6">Vous avez obtenu <span class="font-semibold">{{ score }}/{{ total }}</span> points.</p>
+    <a href="{% url 'quiz:quiz_list' %}" class="inline-block px-4 py-2 bg-primary-blue text-white rounded hover:bg-blue-900">Retour aux quiz</a>
+</div>
+{% endblock %}

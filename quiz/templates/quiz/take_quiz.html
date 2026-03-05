@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Quiz - {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-20">
+    <h2 class="text-3xl font-bold text-primary-blue mb-6">{{ quiz.title }}</h2>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        {% for question in questions %}
+        <div class="bg-white shadow rounded-lg p-6">
+            <p class="font-semibold">{{ forloop.counter }}. {{ question.text }}</p>
+            {% for choice in question.choices.all %}
+            <label class="block mt-2">
+                <input type="radio" name="question_{{ question.id }}" value="{{ choice.id }}" class="mr-2">
+                {{ choice.text }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="mt-8 px-6 py-3 bg-primary-blue text-white rounded hover:bg-blue-900">Soumettre</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,4 +1,4 @@
-<!-- templates/base.html -->
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,7 +13,10 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .gradient-bg { background: linear-gradient(135deg, #0a2540 0%, #1e3c72 100%); }
+        /* primary blue dark and white theme */
+        .primary-blue { background-color: #0a2540; }
+        .text-primary-blue { color: #0a2540; }
     </style>
     
     {% block extra_css %}{% endblock %}
@@ -26,11 +29,9 @@
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
                     <a href="{% url 'core:home' %}" class="flex items-center space-x-3">
-                        <div class="w-12 h-12 gradient-bg rounded-lg flex items-center justify-center">
-                            <span class="text-white font-bold text-xl">D</span>
-                        </div>
+                        <img src="{% static 'images/logo.jpeg' %}" alt="DjangOps Logo" class="w-12 h-12 object-contain" />
                         <div>
-                            <span class="text-2xl font-bold text-gray-800">Djang<span class="text-blue-600">Ops</span></span>
+                            <span class="text-2xl font-bold text-gray-900">Djang<span class="text-blue-800">Ops</span></span>
                             <p class="text-xs text-gray-500">Du code à la production, sans friction</p>
                         </div>
                     </a>
@@ -48,15 +49,15 @@
                 <!-- Boutons Connexion/Inscription -->
                 <div class="hidden md:flex items-center space-x-4">
                     {% if user.is_authenticated %}
-                    <a href="{% url 'accounts:dashboard' %}" class="px-4 py-2 text-blue-600 font-medium hover:text-blue-700 transition">
+                    <a href="{% url 'accounts:dashboard' %}" class="px-4 py-2 text-blue-800 font-medium hover:text-blue-900 transition">
                         <i class="fas fa-user mr-2"></i>{{ user.username }}
                     </a>
-                    <a href="{% url 'accounts:logout' %}" class="px-6 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition">
+                    <a href="{% url 'accounts:logout' %}" class="px-6 py-2 border border-blue-800 text-blue-800 rounded-lg font-medium hover:bg-blue-50 transition">
                         Déconnexion
                     </a>
                     {% else %}
-                    <a href="{% url 'accounts:login' %}" class="px-4 py-2 text-blue-600 font-medium hover:text-blue-700 transition">Connexion</a>
-                    <a href="{% url 'accounts:register' %}" class="px-6 py-2 gradient-bg text-white rounded-lg font-medium hover:shadow-lg transition transform hover:-translate-y-0.5">Inscription</a>
+                    <a href="{% url 'accounts:login' %}" class="px-4 py-2 text-blue-800 font-medium hover:text-blue-900 transition">Connexion</a>
+                    <a href="{% url 'accounts:register' %}" class="px-6 py-2 primary-blue text-white rounded-lg font-medium hover:shadow-lg transition transform hover:-translate-y-0.5">Inscription</a>
                     {% endif %}
                 </div>
 
@@ -120,7 +121,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-16">
+    <footer class="bg-primary-blue text-white py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-4 gap-8">
                 <div>
@@ -128,7 +129,7 @@
                         <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
                             <span class="text-white font-bold">D</span>
                         </div>
-                        <span class="text-2xl font-bold">DjangOps</span>
+                        <span class="text-2xl font-bold text-white">DjangOps</span>
                     </div>
                     <p class="text-gray-400 mb-4">Du code à la production, sans friction.</p>
                     <div class="flex space-x-4">

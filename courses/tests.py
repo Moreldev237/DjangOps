@@ -45,27 +45,27 @@ class CourseViewsTests(TestCase):
         )
 
     def test_course_list_view(self):
-        url = reverse('course_list')
+        url = reverse('courses:course_list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Python pour débutants")
 
     def test_course_detail_view(self):
-        url = reverse('course_detail', kwargs={'slug': self.course.slug})
+        url = reverse('courses:course_detail', kwargs={'slug': self.course.slug})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.course.description)
 
     def test_enroll_course_view_redirect(self):
         # Sans login, on doit être redirigé
-        url = reverse('enroll_course', kwargs={'course_id': self.course.id})
+        url = reverse('courses:enroll_course', kwargs={'course_id': self.course.id})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 302)  # redirection vers login
 
     def test_user_enrollment(self):
         # login
         self.client.login(username="testuser", password="12345")
-        url = reverse('enroll_course', kwargs={'course_id': self.course.id})
+        url = reverse('courses:enroll_course', kwargs={'course_id': self.course.id})
         response = self.client.get(url)
-        self.assertRedirects(response, reverse('course_detail', kwargs={'slug': self.course.slug}))
+        self.assertRedirects(response, reverse('courses:course_detail', kwargs={'slug': self.course.slug}))
         self.assertTrue(Enrollment.objects.filter(user=self.user, course=self.course).exists())
