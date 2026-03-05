@@ -7,10 +7,10 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
-    #path('comptes/', include('accounts.urls')),
+    path('comptes/', include('accounts.urls')),
     path('formations/', include('courses.urls')),
     path('quiz/', include('quiz.urls')),
-    #path('support/', include('support.urls')),
+    path('support/', include('support.urls')),
 ]
 
 if settings.DEBUG:

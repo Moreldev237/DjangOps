@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'core',
     'courses',
     'quiz',
+    'accounts',
+    'support',
 
 ]
 
