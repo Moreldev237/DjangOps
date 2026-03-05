@@ -1,0 +1,192 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DjangOps - Formation Python, Django & DevOps{% endblock %}</title>
+    
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="{% url 'core:home' %}" class="flex items-center space-x-3">
+                        <div class="w-12 h-12 gradient-bg rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">D</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold text-gray-800">Djang<span class="text-blue-600">Ops</span></span>
+                            <p class="text-xs text-gray-500">Du code à la production, sans friction</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'core:home' %}" class="text-gray-700 hover:text-blue-600 font-medium transition">Accueil</a>
+                    <a href="{% url 'courses:course_list' %}" class="text-gray-700 hover:text-blue-600 font-medium transition">Formations</a>
+                    <a href="{% url 'quiz:quiz_list' %}" class="text-gray-700 hover:text-blue-600 font-medium transition">Quiz</a>
+                    <a href="{% url 'core:about' %}" class="text-gray-700 hover:text-blue-600 font-medium transition">À propos</a>
+                    <a href="{% url 'core:contact' %}" class="text-gray-700 hover:text-blue-600 font-medium transition">FAQ&Support</a>
+                </div>
+
+                <!-- Boutons Connexion/Inscription -->
+                <div class="hidden md:flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:dashboard' %}" class="px-4 py-2 text-blue-600 font-medium hover:text-blue-700 transition">
+                        <i class="fas fa-user mr-2"></i>{{ user.username }}
+                    </a>
+                    <a href="{% url 'accounts:logout' %}" class="px-6 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition">
+                        Déconnexion
+                    </a>
+                    {% else %}
+                    <a href="{% url 'accounts:login' %}" class="px-4 py-2 text-blue-600 font-medium hover:text-blue-700 transition">Connexion</a>
+                    <a href="{% url 'accounts:register' %}" class="px-6 py-2 gradient-bg text-white rounded-lg font-medium hover:shadow-lg transition transform hover:-translate-y-0.5">Inscription</a>
+                    {% endif %}
+                </div>
+
+                <!-- Menu Mobile -->
+                <div class="md:hidden">
+                    <button class="text-gray-700 focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <a href="{% url 'core:home' %}" class="block py-2 text-gray-700 hover:text-blue-600">Accueil</a>
+                <a href="{% url 'courses:course_list' %}" class="block py-2 text-gray-700 hover:text-blue-600">Formations</a>
+                <a href="{% url 'quiz:quiz_list' %}" class="block py-2 text-gray-700 hover:text-blue-600">Quiz</a>
+                <a href="{% url 'core:about' %}" class="block py-2 text-gray-700 hover:text-blue-600">À propos</a>
+                <a href="{% url 'core:contact' %}" class="block py-2 text-gray-700 hover:text-blue-600">FAQ&Support</a>
+                <div class="pt-4 border-t border-gray-200">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:dashboard' %}" class="block py-2 text-blue-600">Dashboard</a>
+                    <a href="{% url 'accounts:logout' %}" class="block py-2 text-gray-700">Déconnexion</a>
+                    {% else %}
+                    <a href="{% url 'accounts:login' %}" class="block py-2 text-blue-600">Connexion</a>
+                    <a href="{% url 'accounts:register' %}" class="block py-2 text-gray-700">Inscription</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="fixed top-24 right-4 z-50 w-96">
+        {% for message in messages %}
+        <div class="bg-white rounded-lg shadow-lg p-4 mb-4 border-l-4 
+            {% if message.tags == 'success' %}border-green-500
+            {% elif message.tags == 'error' %}border-red-500
+            {% elif message.tags == 'warning' %}border-yellow-500
+            {% else %}border-blue-500{% endif %}">
+            <div class="flex justify-between items-start">
+                <div class="flex items-center">
+                    <i class="fas {% if message.tags == 'success' %}fa-check-circle text-green-500
+                        {% elif message.tags == 'error' %}fa-exclamation-circle text-red-500
+                        {% elif message.tags == 'warning' %}fa-exclamation-triangle text-yellow-500
+                        {% else %}fa-info-circle text-blue-500{% endif %} mr-3"></i>
+                    <span class="text-gray-800">{{ message }}</span>
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Contenu principal -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold">D</span>
+                        </div>
+                        <span class="text-2xl font-bold">DjangOps</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Du code à la production, sans friction.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/morel-nkonga-5617a32a8/" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="https://github.com/Moreldev237/" class="text-gray-400 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Formations</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="{% url 'courses:course_list' %}?category=python" class="hover:text-white">Python</a></li>
+                        <li><a href="{% url 'courses:course_list' %}?category=django" class="hover:text-white">Django</a></li>
+                        <li><a href="{% url 'courses:course_list' %}?category=devops" class="hover:text-white">DevOps</a></li>
+                        <li><a href="{% url 'courses:course_list' %}?premium=true" class="hover:text-white">Premium</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Ressources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="{% url 'quiz:quiz_list' %}" class="hover:text-white">Quiz</a></li>
+                        <li><a href="{% url 'core:contact' %}" class="hover:text-white">FAQ</a></li>
+                        <li><a href="{% url 'core:contact' %}" class="hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Légal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-white">CGU</a></li>
+                        <li><a href="#" class="hover:text-white">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; {% now "Y" %} DjangOps. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.fixed.top-24.right-4 > div');
+            messages.forEach(msg => msg.remove());
+        }, 5000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
